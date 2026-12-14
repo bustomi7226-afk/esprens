@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Esprensi — Kelompok 10 | Data Raya & Pemrograman</title>
+  <style>
+    :root {
+      --primary: #059669;
+      --primary-dark: #064e3b;
+      --accent: #0284c7;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+    a { text-decoration: none; color: inherit; }
+
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255,255,255,0.96);
+      border-bottom: 1px solid var(--border);
+      padding: 0 20px;
+    }
+    .nav-wrap {
+      max-width: 1120px; margin: 0 auto; min-height: 64px;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 8px 0;
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+    .brand-badge { background: var(--primary); color: #fff; width: 30px; height: 30px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+    nav { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; font-weight: 600; color: var(--muted); }
+    nav a:hover { color: var(--primary); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    section { padding: 56px 0; }
+    .hero {
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      color: #fff; padding: 68px 0;
+    }
+    .tag {
+      display: inline-block; background: rgba(16,185,129,0.2); border: 1px solid rgba(52,211,153,0.45);
+      color: #6ee7b7; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-bottom: 14px;
+    }
+    h1 { font-size: 2.1rem; line-height: 1.2; margin-bottom: 14px; }
+    h2 { font-size: 1.6rem; margin-bottom: 6px; color: #0f172a; }
+    h3 { font-size: 1.1rem; margin-bottom: 8px; color: #0f172a; }
+    .sub { color: var(--muted); margin-bottom: 24px; font-size: 0.94rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; margin-top: 22px; }
+
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px; box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+    }
+    .stat-card {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 14px; padding: 14px;
+    }
+    .stat-num { font-size: 1.5rem; font-weight: 800; color: #6ee7b7; }
+    .hero-box {
+      background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 14px; padding: 15px; margin-top: 16px; font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-block; padding: 10px 18px; border-radius: 10px;
+      font-weight: 700; font-size: 0.88rem; cursor: pointer; border: none; transition: 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: #047857; }
+    .btn-dark { background: #0f172a; color: #fff; }
+    .btn-filter { background: #e2e8f0; color: #334155; padding: 7px 14px; font-size: 0.82rem; border-radius: 8px; }
+    .btn-filter.active { background: var(--primary); color: #fff; }
+
+    label { display: block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid #cbd5e1; font-size: 0.92rem; margin-bottom: 13px; font-family: inherit; background: #fff;
+    }
+    .result-box {
+      background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px;
+      padding: 16px; margin-top: 10px;
+    }
+    .result-big { font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); }
+
+    pre {
+      background: #0f172a; color: #e2e8f0; padding: 14px; border-radius: 12px;
+      overflow-x: auto; font-size: 0.8rem; line-height: 1.5; margin-top: 12px;
+    }
+
+    .chart-svg {
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      min-height: 220px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+    th { background: #f1f5f9; font-size: 0.76rem; text-transform: uppercase; color: var(--muted); }
+
+    footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 30px 20px; font-size: 0.85rem; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-wrap">
+      <a href="#beranda" class="brand"><span class="brand-badge">E</span> Esprensi</a>
+      <nav>
+        <a href="#beranda">Beranda</a>
+        <a href="#data">Scraping & Colab</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#kalkulator">Kalkulator Kalori</a>
+        <a href="#artikel">Artikel</a>
+        <a href="#kontak">Tim & Kontak</a>
+        <a href="#log-ai">Log AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="beranda" class="hero">
+    <div class="container">
+      <span class="tag">Proyek UAS Data Raya & Pemrograman • Kelompok 10</span>
+      <h1>Analisis Data Aktivitas Fisik & Kebutuhan Kalori Berbasis Sains</h1>
+      <p style="color:#cbd5e1; max-width:740px;">
+        <strong>Tujuan Website:</strong> Menyajikan hasil pengolahan data raya aktivitas olahraga dan pengeluaran kalori secara visual, akurat, serta dilengkapi kalkulator simulasi energi dan artikel populer berbasis data.
+      </p>
+      <div class="hero-box">
+        <strong style="color:#6ee7b7;">Sasaran Pembaca:</strong> Mahasiswa Sport Science / FIKK, pelatih fisik, pegiat kebugaran, serta masyarakat umum yang ingin mengatur pola latihan dan kebutuhan kalori harian berbasis data.
+      </div>
+      <div class="grid-4">
+        <div class="stat-card"><div style="font-size:0.75rem; color:#cbd5e1;">JUMLAH DATA</div><div class="stat-num">1.250</div><div style="font-size:0.78rem; color:#94a3b8;">Baris data bersih</div></div>
+        <div class="stat-card"><div style="font-size:0.75rem; color:#cbd5e1;">PERIODE SCRAPING</div><div class="stat-num">Okt–Nov '26</div><div style="font-size:0.78rem; color:#94a3b8;">12 Okt – 20 Nov 2026</div></div>
+        <div class="stat-card"><div style="font-size:0.75rem; color:#cbd5e1;">RERATA KALORI</div><div class="stat-num">490 kkal</div><div style="font-size:0.78rem; color:#94a3b8;">Sesi 45 menit</div></div>
+        <div class="stat-card"><div style="font-size:0.75rem; color:#cbd5e1;">TIM KELOMPOK 10</div><div class="stat-num">3 Anggota</div><div style="font-size:0.78rem; color:#94a3b8;">Idan, Abi Yazid, Albani</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="data">
+    <div class="container">
+      <h2>Data Hasil Scraping & Pengolahan Python</h2>
+      <p class="sub">Rincian sumber data, periode pengambilan, jumlah data, lampiran CSV, serta tautan & skrip Google Colab.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Metadata Dataset</h3>
+          <p style="font-size:0.88rem; color:#475569;">
+            <strong>Sumber Data:</strong> Log aktivitas kebugaran & dataset publik olahraga (2026).<br>
+            <strong>Periode Pengambilan:</strong> 12 Oktober – 20 November 2026.<br>
+            <strong>Jumlah Data:</strong> 1.250 baris setelah pembersihan nilai kosong & duplikat.
+          </p>
+        </div>
+        <div class="card">
+          <h3>2. Link Google Colab
